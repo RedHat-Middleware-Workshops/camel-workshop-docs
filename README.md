@@ -48,7 +48,7 @@ For now, the workshop only contains one module of exercises. New modules will be
 ## Run the docs locally
 
 ```
-LABS=camel-workshop-docs-labs \
+LABS=camel-workshop-docs-labs; \
 podman run --rm -it -p 5001:5001 --name solex \
 -v $PWD/docs/labs:/opt/$LABS \
 -e NODE_ENV=production \
