@@ -45,7 +45,15 @@
     C84.947,411.878,84.947,426.419,75.98,435.38z"/> \
 </g></svg>]
 
+:ui-filter: pass:[<span style="display:inline-block; border:2px solid #1565c0; border-radius:4px; padding:2px 8px; font-size:13px; color:#666; vertical-align:middle;">&#x1F50D; Filter</span>]
+
 :btn-stl-blue: pass:[style="display:inline-block; padding:10px 22px; background:#0366CB; color:white; font:normal 14px Arial,sans-serif; border-radius:40px; cursor:default; user-select:none; text-decoration:none;"]
+
+:btn-stl-blue-outline: pass:[style="display:inline-block; padding:10px 22px; border:2px solid #0366CB; background:white; color:#0366CB; font:normal 14px Arial,sans-serif; border-radius:40px; cursor:default; user-select:none; text-decoration:none;"]
+
+:map-upload: pass:[<svg width="1em" height="1em" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="#0366CB" style="vertical-align: -0.15em;"> \
+  <path d="M16 288c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h112v-64zm489-183L407.1 7c-4.5-4.5-10.6-7-17-7H384v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-153 31V0H152c-13.3 0-24 10.7-24 24v264h128v-65.2c0-14.3 17.3-21.4 27.4-11.3L379 308c6.6 6.7 6.6 17.4 0 24l-95.7 96.4c-10.1 10.1-27.4 3-27.4-11.3V352H128v136c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24V160H376c-13.2 0-24-10.8-24-24z"/> \
+</svg>]
 
 // WORKS
 :style-kbd: kbd { \
@@ -455,24 +463,26 @@ Produces events to _Kafka_.
 
 {empty} +
 
-=== Matrix to Kafka
+=== The base reference
 
 The picture below shows the original _Matrix to Rocket.Chat_ flow you defined earlier:
 
-image::images/new/flow-m2r.jpg[align="left", width=60%]
+image::images/new/flow-m2r.jpg[align="left", width=70%]
 
 {blank}
 
-The changes you need to apply on the flow above are minimal:
+The changes needed to decouple the flow above are minimal:
 
 1. Redefine the data mapping using the common interface
 1. Send the event to Kafka (instead of _Rocket.Chat_)
 
 {blank}
 
+=== Matrix to Kafka
+
 To simplify the work you need to do, we've prepared the flow so that you just need to fill the blanks. The picture below illustrates the two focus areas where you need to work on:
 
-image::images/new/flow-m2k-todo.jpg[align="left", width=70%]
+image::images/new/flow-m2k-todo.jpg[align="left", width=80%]
 
 {blank}
 
@@ -502,7 +512,6 @@ From Kaoto:
 . Click the kbd:[+] button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Mapping&nbsp;</code>] step
 . Type `mapper` in the filter to find the _Kaoto DataMapper_
 . Click the _Kaoto DataMapper_ tile
-. Click the mapper to open the configuration panel
 . Click the pass:a[<span {btn-stl-blue}>{map-wrench}  Configure</span>] button
 --
 +
@@ -511,25 +520,31 @@ From Kaoto:
 A. Next, define the inputs and outputs
 +
 --
-From the DataMapper editor: 
+From the DataMapper editor, define the source (left) and target (right):
 
-. Define the source:
-.. On **Parameters** click the button kbd:[+] to add new parameter
-.. Enter `matrix` and click the checkmark button kbd:[{map-tick}]
-.. Click kbd:[{map-att}] (Attach schema), next click 
-pass:a[<span {btn-stl-blue}>{map-import}</span>] and then pick at the top of your screen: `support/schemas/*matrix-in.json*`.
-.. Click pass:a[<span {btn-stl-blue}>Attach</span>] to complete the action.
-+
-{blank}
-+
-. Define the target
-.. On the right hand side of the DataMapper screen: +
-Click kbd:[{map-att}] (Attach schema), next click 
-pass:a[<span {btn-stl-blue}>{map-import}</span>] and then pick at the top of your screen: `support/schemas/*common.json*`.
-.. Click pass:a[<span {btn-stl-blue}>Attach</span>] to complete the action.
+[cols="4a,3a", options="header"]
+|===
+| Source (left panel)
+| Target (right panel)
+
+|
+. On **Body** click kbd:[{map-att}] (Attach schema)
+. Click pass:a[<span {btn-stl-blue-outline}>{map-upload} Upload schema file(s)</span>]
+. Enter `matrix` in the {ui-filter}
+. Tick `support/schemas/*matrix-in.json*`, click pass:[<code style="background-color: #4494E5; color: white;">OK</code>]
+. Click pass:a[<span {btn-stl-blue}>Attach</span>]
+
+|
+. Click kbd:[{map-att}] (Attach schema)
+. Click pass:a[<span {btn-stl-blue-outline}>{map-upload} Upload schema file(s)</span>]
+. Enter `common` in the {ui-filter}
+. Tick `support/schemas/*common.json*`, click pass:[<code style="background-color: #4494E5; color: white;">OK</code>]
+. Click pass:a[<span {btn-stl-blue}>Attach</span>]
+
+|===
+--
 +
 {empty} +
---
 
 A. Define the data mappings rules
 +
@@ -540,7 +555,7 @@ Copy and Paste (in the *Target*) the values below to define the given field entr
 --
 {copypaste}
 ----
-$matrix-x/fn:map/fn:string[@key='sent']
+/fn:map/fn:string[@key='sent']
 ----
 --
 +
@@ -562,7 +577,7 @@ $matrix-x/fn:map/fn:string[@key='sent']
 --
 {copypaste}
 ----
-$matrix-x/fn:map/fn:map[@key='fromUser']/fn:string[@key='displayName']
+/fn:map/fn:map[@key='fromUser']/fn:string[@key='displayName']
 ----
 --
 +
@@ -573,7 +588,7 @@ $matrix-x/fn:map/fn:map[@key='fromUser']/fn:string[@key='displayName']
 --
 {copypaste}
 ----
-$matrix-x/fn:map/fn:string[@key='text']
+/fn:map/fn:string[@key='text']
 ----
 --
 +
@@ -581,7 +596,7 @@ $matrix-x/fn:map/fn:string[@key='text']
 +
 The mapping rendering should be similar to:
 +
-image::images/new/mapping-matrix-kafka.png[align="left", width=80%]
+image::images/new/mapping-matrix-kafka.png[align="left", width=90%]
 +
 {empty} +
 
@@ -653,7 +668,6 @@ From Kaoto:
 . Click the kbd:[+] button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Mapping&nbsp;</code>] step
 . Type `mapper` in the filter to find the _Kaoto DataMapper_
 . Click the _Kaoto DataMapper_ tile
-. Click the mapper to open the configuration panel
 . Click the pass:a[<span {btn-stl-blue}>{map-wrench}  Configure</span>] button
 --
 +
@@ -662,27 +676,31 @@ From Kaoto:
 A. Next, define the inputs and outputs
 +
 --
-From the DataMapper editor: 
+From the DataMapper editor, define the source (left) and target (right):
 
-. Define the source:
-.. On **Parameters** click the button kbd:[+] to add new parameter
-.. Enter `rocketchat` and click the checkmark button kbd:[{map-tick}]
-.. Click kbd:[{map-att}] (Attach schema), next click 
-pass:a[<span {btn-stl-blue}>{map-import}</span>] and then pick at the top of your screen: `support/schemas/*rocketchat-in.json*`.
-.. Click pass:a[<span {btn-stl-blue}>Attach</span>] to complete the action.
-+
-{blank}
-+
-. Define the target
-.. On the right hand side of the DataMapper screen: +
-Click kbd:[{map-att}] (Attach schema), next click 
-pass:a[<span {btn-stl-blue}>{map-import}</span>] and then pick at the top of your screen: `support/schemas/*common.json*`.
-.. Click pass:a[<span {btn-stl-blue}>Attach</span>] to complete the action.
+[cols="4a,3a", options="header"]
+|===
+| Source (left panel)
+| Target (right panel)
+
+|
+. On **Body** click kbd:[{map-att}] (Attach schema)
+. Click pass:a[<span {btn-stl-blue-outline}>{map-upload} Upload schema file(s)</span>]
+. Enter `rocketchat` in the {ui-filter}
+. Tick `support/schemas/*rocketchat-in.json*`, click pass:[<code style="background-color: #4494E5; color: white;">OK</code>]
+. Click pass:a[<span {btn-stl-blue}>Attach</span>]
+
+|
+. Click kbd:[{map-att}] (Attach schema)
+. Click pass:a[<span {btn-stl-blue-outline}>{map-upload} Upload schema file(s)</span>]
+. Enter `common` in the {ui-filter}
+. Tick `support/schemas/*common.json*`, click pass:[<code style="background-color: #4494E5; color: white;">OK</code>]
+. Click pass:a[<span {btn-stl-blue}>Attach</span>]
+
+|===
+--
 +
 {empty} +
---
-
-
 
 A. Define the data mappings rules
 +
@@ -693,7 +711,7 @@ Copy and Paste (in the *Target*) the values below to define the given field entr
 --
 {copypaste}
 ----
-$rocketchat-x/fn:map/fn:string[@key='timestamp']
+/fn:map/fn:string[@key='timestamp']
 ----
 --
 +
@@ -715,7 +733,7 @@ $rocketchat-x/fn:map/fn:string[@key='timestamp']
 --
 {copypaste}
 ----
-$rocketchat-x/fn:map/fn:string[@key='user_name']
+/fn:map/fn:string[@key='user_name']
 ----
 --
 +
@@ -726,7 +744,7 @@ $rocketchat-x/fn:map/fn:string[@key='user_name']
 --
 {copypaste}
 ----
-$rocketchat-x/fn:map/fn:string[@key='text']
+/fn:map/fn:string[@key='text']
 ----
 --
 +
@@ -845,11 +863,11 @@ Produces events to _Matrix/Rocket.Chat_.
 
 
 
-=== Kafka to Rocket.Chat
+=== The base reference
 
 Like we did earlier, it's handy to use one of the previous flows as a base to construct the new _Kafka to Rocket.Chat_ proces as some of the steps are identical. The picture below shows the original _Matrix to Rocket.Chat_ flow you originally constructed:
 
-image::images/new/flow-m2r.jpg[align="left", width=60%]
+image::images/new/flow-m2r.jpg[align="left", width=70%]
 
 {blank}
 
@@ -861,9 +879,11 @@ Again, the changes you need to apply on the flow above are minimal:
 
 {blank}
 
+=== Kafka to Rocket.Chat
+
 To simplify the work you need to do, we've prepared the flow so that you just need to fill the blanks. The picture below illustrates the focus areas where you need to work on:
 
-image::images/new/flow-k2r-todo.jpg[align="left", width=70%]
+image::images/new/flow-k2r-todo.jpg[align="left", width=80%]
 
 {blank}
 
@@ -973,7 +993,6 @@ From Kaoto:
 . Click the kbd:[+] button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Mapping&nbsp;</code>] step
 . Type `mapper` in the filter to find the _Kaoto DataMapper_
 . Click the _Kaoto DataMapper_ tile
-. Click the mapper to open the configuration panel
 . Click the pass:a[<span {btn-stl-blue}>{map-wrench}  Configure</span>] button
 --
 +
@@ -982,25 +1001,31 @@ From Kaoto:
 .. Next, define the inputs and outputs
 +
 --
-From the DataMapper editor: 
+From the DataMapper editor, define the source (left) and target (right):
 
-. Define the source:
-.. On **Parameters** click the button kbd:[+] to add new parameter
-.. Enter `common` and click the checkmark button kbd:[{map-tick}]
-.. Click kbd:[{map-att}] (Attach schema), next click 
-pass:a[<span {btn-stl-blue}>{map-import}</span>] and then pick at the top of your screen: `support/schemas/*common.json*`.
-.. Click pass:a[<span {btn-stl-blue}>Attach</span>] to complete the action.
-+
-{blank}
-+
-. Define the target
-.. On the right hand side of the DataMapper screen: +
-Click kbd:[{map-att}] (Attach schema), next click 
-pass:a[<span {btn-stl-blue}>{map-import}</span>] and then pick at the top of your screen: `support/schemas/*rocketchat-out.json*`.
-.. Click pass:a[<span {btn-stl-blue}>Attach</span>] to complete the action.
+[cols="4a,3a", options="header"]
+|===
+| Source (left panel)
+| Target (right panel)
+
+|
+. On **Body** click kbd:[{map-att}] (Attach schema)
+. Click pass:a[<span {btn-stl-blue-outline}>{map-upload} Upload schema file(s)</span>]
+. Enter `common` in the {ui-filter}
+. Tick `support/schemas/*common.json*`, click pass:[<code style="background-color: #4494E5; color: white;">OK</code>]
+. Click pass:a[<span {btn-stl-blue}>Attach</span>]
+
+|
+. Click kbd:[{map-att}] (Attach schema)
+. Click pass:a[<span {btn-stl-blue-outline}>{map-upload} Upload schema file(s)</span>]
+. Enter `rocketchat` in the {ui-filter}
+. Tick `support/schemas/*rocketchat-out.json*`, click pass:[<code style="background-color: #4494E5; color: white;">OK</code>]
+. Click pass:a[<span {btn-stl-blue}>Attach</span>]
+
+|===
+--
 +
 {empty} +
---
 
 .. Define the data mappings rules
 +
@@ -1022,13 +1047,13 @@ Copy and Paste (in the *Target*) the values below to define the given field entr
 --
 {copypaste}
 ----
-concat("*",$common-x/fn:map/fn:string[@key='user'], "@", $common-x/fn:map/fn:string[@key='source'],":* ", $common-x/fn:map/fn:string[@key='text'])
+concat("*",/fn:map/fn:string[@key='user'], "@", /fn:map/fn:string[@key='source'],":* ", /fn:map/fn:string[@key='text'])
 ----
 --
 +
 The mapping rendering should be similar to:
 +
-image::images/new/mapping-kafka-rocketchat.png[align="left", width=70%]
+image::images/new/mapping-kafka-rocketchat.png[align="left", width=90%]
 +
 {empty} +
 
@@ -1044,12 +1069,12 @@ And you’re done with the Kafka → Rocket.Chat changes.
 Similarly, the changes you need to apply on this flow are minimal:
 
 1. Define a _Kafka_ consumer (instead of _Rocket.Chat_)
-1. Redefine the filter to prevent *Rocket.Chat to Rocket.Chat* loopback events.
+1. Redefine the filter to prevent *Matrix to Matrix* loopback events.
 1. Redefine the data mapping to use the common interface as the source schema.
 
 {blank}
 
-image::images/new/flow-k2m-todo.jpg[align="left", width=70%]
+image::images/new/flow-k2m-todo.jpg[align="left", width=0%]
 
 {blank}
 
@@ -1169,7 +1194,6 @@ From Kaoto:
 . Click the kbd:[+] button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Mapping&nbsp;</code>] step
 . Type `mapper` in the filter to find the _Kaoto DataMapper_
 . Click the _Kaoto DataMapper_ tile
-. Click the mapper to open the configuration panel
 . Click the pass:a[<span {btn-stl-blue}>{map-wrench}  Configure</span>] button
 --
 +
@@ -1178,25 +1202,31 @@ From Kaoto:
 .. Next, define the inputs and outputs
 +
 --
-From the DataMapper editor: 
+From the DataMapper editor, define the source (left) and target (right):
 
-. Define the source:
-.. On **Parameters** click the button kbd:[+] to add new parameter
-.. Enter `common` and click the checkmark button kbd:[{map-tick}]
-.. Click kbd:[{map-att}] (Attach schema), next click 
-pass:a[<span {btn-stl-blue}>{map-import}</span>] and then pick at the top of your screen: `support/schemas/*common.json*`.
-.. Click pass:a[<span {btn-stl-blue}>Attach</span>] to complete the action.
-+
-{blank}
-+
-. Define the target
-.. On the right hand side of the DataMapper screen: +
-Click kbd:[{map-att}] (Attach schema), next click 
-pass:a[<span {btn-stl-blue}>{map-import}</span>] and then pick at the top of your screen: `support/schemas/*matrix-out.json*`.
-.. Click pass:a[<span {btn-stl-blue}>Attach</span>] to complete the action.
+[cols="4a,3a", options="header"]
+|===
+| Source (left panel)
+| Target (right panel)
+
+|
+. On **Body** click kbd:[{map-att}] (Attach schema)
+. Click pass:a[<span {btn-stl-blue-outline}>{map-upload} Upload schema file(s)</span>]
+. Enter `common` in the {ui-filter}
+. Tick `support/schemas/*common.json*`, click pass:[<code style="background-color: #4494E5; color: white;">OK</code>]
+. Click pass:a[<span {btn-stl-blue}>Attach</span>]
+
+|
+. Click kbd:[{map-att}] (Attach schema)
+. Click pass:a[<span {btn-stl-blue-outline}>{map-upload} Upload schema file(s)</span>]
+. Enter `matrix` in the {ui-filter}
+. Tick `support/schemas/*matrix-out.json*`, click pass:[<code style="background-color: #4494E5; color: white;">OK</code>]
+. Click pass:a[<span {btn-stl-blue}>Attach</span>]
+
+|===
+--
 +
 {empty} +
---
 
 .. Define the data mappings rules
 +
@@ -1207,13 +1237,13 @@ Copy and Paste (in the *Target*) the values below to define the given field entr
 --
 {copypaste}
 ----
-concat("<b>",$common-x/fn:map/fn:string[@key='user'], "@", $common-x/fn:map/fn:string[@key='source'],":</b> ", $common-x/fn:map/fn:string[@key='text'])
+concat("<b>",/fn:map/fn:string[@key='user'], "@", /fn:map/fn:string[@key='source'],":</b> ", /fn:map/fn:string[@key='text'])
 ----
 --
 +
 The mapping rendering should be similar to:
 +
-image::images/new/mapping-kafka-matrix.png[align="left", width=70%]
+image::images/new/mapping-kafka-matrix.png[align="left", width=90%]
 +
 {empty} +
 

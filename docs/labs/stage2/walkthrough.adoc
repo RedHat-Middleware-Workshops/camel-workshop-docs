@@ -47,8 +47,15 @@
     C84.947,411.878,84.947,426.419,75.98,435.38z"/> \
 </g></svg>]
 
+:ui-filter: pass:[<span style="display:inline-block; border:2px solid #1565c0; border-radius:4px; padding:2px 8px; font-size:13px; color:#666; vertical-align:middle;">&#x1F50D; Filter</span>]
+
 :btn-stl-blue: pass:[style="display:inline-block; padding:10px 22px; background:#0366CB; color:white; font:normal 14px Arial,sans-serif; border-radius:40px; cursor:default; user-select:none; text-decoration:none;"]
 
+:btn-stl-blue-outline: pass:[style="display:inline-block; padding:10px 22px; border:2px solid #0366CB; background:white; color:#0366CB; font:normal 14px Arial,sans-serif; border-radius:40px; cursor:default; user-select:none; text-decoration:none;"]
+
+:map-upload: pass:[<svg width="1em" height="1em" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="#0366CB" style="vertical-align: -0.15em;"> \
+  <path d="M16 288c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h112v-64zm489-183L407.1 7c-4.5-4.5-10.6-7-17-7H384v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-153 31V0H152c-13.3 0-24 10.7-24 24v264h128v-65.2c0-14.3 17.3-21.4 27.4-11.3L379 308c6.6 6.7 6.6 17.4 0 24l-95.7 96.4c-10.1 10.1-27.4 3-27.4-11.3V352H128v136c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24V160H376c-13.2 0-24-10.8-24-24z"/> \
+</svg>]
 
 // WORKS
 :style-kbd: kbd { \
@@ -329,7 +336,7 @@ Produces events to _Rocket.Chat_.
 +
 From the work you completed in your previous exercise, your current _Matrix to Rocket.Chat_ flow should be similar to the picture below:
 +
-image::images/new/kaoto-flow-m2r-start.jpg[align="left", width=50%]
+image::images/new/kaoto-flow-m2r-start.jpg[align="left", width=60%]
 +
 {empty} +
 
@@ -366,10 +373,11 @@ image::images/new/kaoto-add-filter.jpg[align="left", width=100%]
 +
 .. Add a *Filter* processor after the Matrix kamelet (steps 1 to 3).
 .. Add a step inside the filter, choose a *Stop* processor (steps 4 to 6).
-.. Click the group `All` at the top of the configuration panel (step 8)
-.. Select the *JQ* expression language (step 9).
-... Configure the following elements with copy and paste (step 10):
-.... *Expression*:
+// .. Click the group `All` at the top of the configuration panel (step 8)
+.. Select the *JQ* expression language (step 8).
+... Configure the following element with copy and paste (step 9):
++
+*Expression*:
 +
 --
 {copypaste}
@@ -380,24 +388,11 @@ image::images/new/kaoto-add-filter.jpg[align="left", width=100%]
 +
 NOTE: In the expression above you'll notice `.text` is the JSON field selected and tested with a regular expression that takes in account the _HTML_ `<b>` tags that _Matrix_ parses to render rich content.
 +
-{blank}
-+
-.... *Source*:
-+
---
-{copypaste}
-----
-matrix
-----
---
-+
-NOTE: When *Source* is configured it indicates the variable from where to obtain the input data, otherwise Camel uses the body.
-+
 {empty} +
 +
 .. The resulting Kaoto definition should look as follows:
 +
-image::images/new/kaoto-flow-m2r-with-filter.jpg[align="left", width=60%]
+image::images/new/kaoto-flow-m2r-with-filter.jpg[align="left", width=70%]
 +
 {empty} +
 
@@ -590,20 +585,17 @@ The workshop includes handy helper scripts that let you jump to any step or rese
 +
 --
 pass:[<div style="padding-left: 0rem;"><code style="background-color: black; color: lightgrey"> ❯ lab ❯ r2m ❯ r2m.camel.yaml </code></div>]
-
 --
++
+When you open the flow, you should see it similar to the picture below:
++
+image::images/new/kaoto-flow-r2m-start.jpg[align="left", width=70%]
 +
 [NOTE]
 --
-The source step is now a **_Platform Http_**.
-
-* It defines `variableReceive: rocketchat` where the incoming payload is kept.
-* _Rocket.Chat_ has been pre-configured to push events to this particular _Webhook_, via its _Kubernetes_ service.
---
-+
-[NOTE]
---
-In the **_Filter_**, notice the JQ expression picks the `.text` JSON field and evaluates it against the regular expression that takes in account the `*` symbol that _Matrix_ uses to render rich content.
+* The source step (_RocketChat_) is defined using the _Camel_ **_Platform Http_** component, acting as a webhook endpoint. +
+_Rocket.Chat_ (the chat application) has been pre-configured to push events to this particular _Webhook_, via its _Kubernetes_ service.
+* In the **_Filter_**, notice the JQ expression picks the `.text` JSON field and evaluates it against the regular expression that takes in account the `*` symbol that _Matrix_ uses to render rich content.
 --
 +
 {empty} +
@@ -622,34 +614,40 @@ From Kaoto:
 . Click the kbd:[+] button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Mapping&nbsp;</code>] step
 . Type `mapper` in the filter to find the _Kaoto DataMapper_
 . Click the _Kaoto DataMapper_ tile
-. Click the mapper to open the configuration panel
 . Click the pass:a[<span {btn-stl-blue}>{map-wrench}  Configure</span>] button
 --
 +
 {empty} +
 
+
 A. Next, define the inputs and outputs
 +
 --
-From the DataMapper editor: 
+From the DataMapper editor, define the source (left) and target (right):
 
-. Define the source:
-.. On **Parameters** click the button kbd:[+] to add new parameter
-.. Enter `rocketchat` and click the checkmark button kbd:[{map-tick}]
-.. Click kbd:[{map-att}] (Attach schema), next click 
-pass:a[<span {btn-stl-blue}>{map-import}</span>] and then pick at the top of your screen: `support/schemas/*rocketchat-in.json*`.
-.. Click pass:a[<span {btn-stl-blue}>Attach</span>] to complete the action.
-+
-{blank}
-+
-. Define the target
-.. On the right hand side of the DataMapper screen: +
-Click kbd:[{map-att}] (Attach schema), next click 
-pass:a[<span {btn-stl-blue}>{map-import}</span>] and then pick at the top of your screen: `support/schemas/*matrix-out.json*`.
-.. Click pass:a[<span {btn-stl-blue}>Attach</span>] to complete the action.
+[cols="4a,3a", options="header"]
+|===
+| Source (left panel)
+| Target (right panel)
+
+|
+. On **Body** click kbd:[{map-att}] (Attach schema)
+. Click pass:a[<span {btn-stl-blue-outline}>{map-upload} Upload schema file(s)</span>]
+. Enter `rocketchat` in the {ui-filter}
+. Tick `support/schemas/*rocketchat-in.json*`, click pass:[<code style="background-color: #4494E5; color: white;">OK</code>]
+. Click pass:a[<span {btn-stl-blue}>Attach</span>]
+
+|
+. Click kbd:[{map-att}] (Attach schema)
+. Click pass:a[<span {btn-stl-blue-outline}>{map-upload} Upload schema file(s)</span>]
+. Enter `matrix` in the {ui-filter}
+. Tick `support/schemas/*matrix-out.json*`, click pass:[<code style="background-color: #4494E5; color: white;">OK</code>]
+. Click pass:a[<span {btn-stl-blue}>Attach</span>]
+
+|===
+--
 +
 {empty} +
---
 
 
 A. Define the data mapping rule
@@ -661,7 +659,7 @@ Copy and Paste (in the *Target*) the values below to define the given field entr
 --
 {copypaste}
 ----
-concat("<b>",$rocketchat-x/fn:map/fn:string[@key='user_name'],"@rocketchat</b>: ",$rocketchat-x/fn:map/fn:string[@key='text'])
+concat("<b>",/fn:map/fn:string[@key='user_name'],"@rocketchat</b>: ",/fn:map/fn:string[@key='text'])
 ----
 --
 +
@@ -669,7 +667,7 @@ concat("<b>",$rocketchat-x/fn:map/fn:string[@key='user_name'],"@rocketchat</b>: 
 +
 The mapping rendering should be similar to:
 +
-image::images/new/mapping-matrix.png[align="left", width=70%]
+image::images/new/mapping-matrix.png[align="left", width=70%, border=15px]
 +
 {empty} +
 
@@ -737,20 +735,13 @@ Click the {cp-btn} button to copy the snippet to the clipboard, and continue bel
 --
 {copypaste}
 ----
-{
-  "type":"Route",
-  "name":"to",
-  "definition":{
-    "description":"Matrix",
-    "uri":"kamelet",
-    "parameters":{
-      "templateId":"matrix-sink",
-      "token":"{{matrix.token}}",
-      "room":"{{matrix.room}}"
-    }
-  },
-  "__kaoto_marker":"kaoto-node"
-}
+- to:
+    uri: kamelet
+    description: Matrix
+    parameters:
+      templateId: matrix-sink
+      token: "{{matrix.token}}"
+      room: "{{matrix.room}}"
 ----
 --
 +
@@ -760,7 +751,7 @@ Then perform these actions:
 1. Right-click the *_LOG_* activity (last step of the flow)
 1. Click the option: kbd:[{btn-paste} Paste as next step]
 +
-NOTE: In the next release of Kaoto, copy/paste actions into the canvas will be done in YAML. The current format is still JSON.
+TIP: You can also define the step using the catalog. You browse to find the _Matrix Kamelet Sink_, pick it, and configure its properties.
 --
 +
 {empty} +
