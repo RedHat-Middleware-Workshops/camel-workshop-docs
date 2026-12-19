@@ -510,8 +510,18 @@ A. Include in your Camel route a Kaoto data transformation step
 From Kaoto: 
 
 . Click the kbd:[+] button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Mapping&nbsp;</code>] step
-. Type `mapper` in the filter to find the _Kaoto DataMapper_
-. Click the _Kaoto DataMapper_ tile
+. The catalog should display recently used steps, pick the _Kaoto DataMapper_ step.
++
+image:images/new/kaoto-catalog-used-data-mapper.jpg[align="left", width=40%]
++
+[TIP]
+====
+If the mapper does not show as _"Recently used"_, then:
+
+a. Type `mapper` in the filter to find the _Kaoto DataMapper_
+b. Click the _Kaoto DataMapper_ tile
+====
++
 . Click the pass:a[<span {btn-stl-blue}>{map-wrench}  Configure</span>] button
 --
 +
@@ -666,8 +676,10 @@ A. Include in your Camel route a Kaoto data transformation step
 From Kaoto: 
 
 . Click the kbd:[+] button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Mapping&nbsp;</code>] step
-. Type `mapper` in the filter to find the _Kaoto DataMapper_
-. Click the _Kaoto DataMapper_ tile
+. From _"Recently used"_, pick the _Kaoto DataMapper_ step.
++
+image:images/new/kaoto-catalog-used-data-mapper-2.jpg[align="left", width=40%]
++
 . Click the pass:a[<span {btn-stl-blue}>{map-wrench}  Configure</span>] button
 --
 +
@@ -762,7 +774,7 @@ NOTE: Your _OpenShift_ namespace already contains an _Streams for Apache Kafka_ 
 +
 
 1. Click the `+` button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Kafka&nbsp;</code>] step
-1. Find and select the _Kafka_ component.
+1. From _"Recently used"_, pick the _Kafka_ step.
 1. Select the `All` configuration tab
 1. Configure the following 2 properties:
 +
@@ -924,7 +936,7 @@ NOTE: Your _OpenShift_ namespace already contains an _Streams for Apache Kafka_ 
 +
 
 1. Hover the `To do: Kafka` step and click the floating {btn-replace} button.
-1. Find and select the _Kafka_ component.
+1. From _"Recently used"_, pick the _Kafka_ step.
 1. Select the `All` configuration tab
 1. Configure the following 2 properties:
 +
@@ -991,8 +1003,10 @@ In the new data transformation, the source data complies with the common schema 
 From Kaoto: 
 
 . Click the kbd:[+] button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Mapping&nbsp;</code>] step
-. Type `mapper` in the filter to find the _Kaoto DataMapper_
-. Click the _Kaoto DataMapper_ tile
+. From _"Recently used"_, pick the _Kaoto DataMapper_ step.
++
+image:images/new/kaoto-catalog-used-data-mapper-2.jpg[align="left", width=40%]
++
 . Click the pass:a[<span {btn-stl-blue}>{map-wrench}  Configure</span>] button
 --
 +
@@ -1135,7 +1149,7 @@ NOTE: Your _OpenShift_ namespace already contains an _Streams for Apache Kafka_ 
 +
 
 1. Hover the `To do: Kafka` step and click the floating {btn-replace} button.
-1. Find and select the _Kafka_ component.
+1. From _"Recently used"_, pick the _Kafka_ step.
 1. Select the `All` configuration tab
 1. Configure the following 2 properties:
 +
@@ -1192,8 +1206,10 @@ In the new data transformation, the source data complies with the common schema 
 From Kaoto: 
 
 . Click the kbd:[+] button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Mapping&nbsp;</code>] step
-. Type `mapper` in the filter to find the _Kaoto DataMapper_
-. Click the _Kaoto DataMapper_ tile
+. From _"Recently used"_, pick the _Kaoto DataMapper_ step.
++
+image:images/new/kaoto-catalog-used-data-mapper-2.jpg[align="left", width=40%]
++
 . Click the pass:a[<span {btn-stl-blue}>{map-wrench}  Configure</span>] button
 --
 +

@@ -1208,8 +1208,7 @@ In the new data transformation, the source data complies with the common schema 
 From Kaoto: 
 
 . Click the kbd:[+] button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Mapping&nbsp;</code>] step
-. Type `mapper` in the filter to find the _Kaoto DataMapper_
-. Click the _Kaoto DataMapper_ tile
+. From _"Recently used"_, pick the _Kaoto DataMapper_ step.
 . Click the pass:a[<span {btn-stl-blue}>{map-wrench}  Configure</span>] button
 --
 +
@@ -2692,8 +2691,7 @@ In the new data transformation, the source will be defined with _Discord's_ sche
 From Kaoto: 
 
 . Click the kbd:[+] button inside the pass:[<code style="background-color: #4494E5; color: white;">&nbsp;To do: Mapping&nbsp;</code>] step
-. Type `mapper` in the filter to find the _Kaoto DataMapper_
-. Click the _Kaoto DataMapper_ tile
+. From _"Recently used"_, pick the _Kaoto DataMapper_ step.
 . Click the pass:a[<span {btn-stl-blue}>{map-wrench}  Configure</span>] button
 --
 +
